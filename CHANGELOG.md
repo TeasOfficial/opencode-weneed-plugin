@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0
+
+- Initial OpenCode V2 port of the DSH We Need plugin.
+- `session.hook("context")`: seed before a new task; anchor for tool-step continuations.
+- `session.hook("compaction")`: We Need style requirement for checkpoint summaries.
+- System-level behavior rule and optional `debugLog` audit.
+- Defaults tuned for OpenCode: reasoning-only seed, short tool-step anchor, content fill off.
