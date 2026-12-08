@@ -39,7 +39,7 @@ git clone https://github.com/TeasOfficial/opencode-weneed-plugin.git \
 ```bash
 mkdir -p ~/.config/opencode
 curl -L -o /tmp/weneed-plugin.tar.gz \
-  https://github.com/TeasOfficial/opencode-weneed-plugin/releases/download/v0.1.0/weneed-plugin.tar.gz
+  https://github.com/TeasOfficial/opencode-weneed-plugin/releases/latest/download/weneed-plugin.tar.gz
 tar -xzf /tmp/weneed-plugin.tar.gz -C ~/.config/opencode
 ```
 

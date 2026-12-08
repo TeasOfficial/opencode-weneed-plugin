@@ -1,6 +1,6 @@
 {
   "name": "opencode-weneed-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenCode V2 port of DSH We Need: injects a We Need reasoning seed for DeepSeek Flash models.",
   "type": "module",
   "license": "MIT",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Fix release checksum packaging: `SHA256SUMS` now covers the release tarball.
+- Documentation uses the `releases/latest/download` URL so it survives version bumps.
+
 ## 0.1.0
 
 - Initial OpenCode V2 port of the DSH We Need plugin.

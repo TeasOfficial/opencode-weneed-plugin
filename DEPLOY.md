@@ -1,6 +1,6 @@
 # OpenCode We Need 插件 · 服务器部署文档
 
-版本：`0.1.0`  
+版本：`0.1.1`  
 仓库：https://github.com/TeasOfficial/opencode-weneed-plugin  
 目标：OpenCode V2（已在 `v2.4.6` 验证）  
 插件类型：OpenCode **server part**（无 TUI/GUI 部分）  
@@ -93,7 +93,7 @@ git clone https://github.com/TeasOfficial/opencode-weneed-plugin.git \
 ```bash
 mkdir -p ~/.config/opencode
 curl -L -o /tmp/weneed-plugin.tar.gz \
-  https://github.com/TeasOfficial/opencode-weneed-plugin/releases/download/v0.1.0/weneed-plugin.tar.gz
+  https://github.com/TeasOfficial/opencode-weneed-plugin/releases/latest/download/weneed-plugin.tar.gz
 tar -xzf /tmp/weneed-plugin.tar.gz -C ~/.config/opencode
 ls -l ~/.config/opencode/weneed-plugin
 ```
@@ -438,7 +438,7 @@ EOF
 sha256sum -c SHA256SUMS
 ```
 
-`SHA256SUMS` 包含 `weneed-plugin.tar.gz` 和包内各文件的校验和。
+`SHA256SUMS` 只包含 `weneed-plugin.tar.gz` 的校验和。
 
 ---
 
