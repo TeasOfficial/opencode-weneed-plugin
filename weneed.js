@@ -53,6 +53,56 @@ function hasToolCalls(message) {
   )
 }
 
+function hasToolActivity(message) {
+  return (
+    message?.role === "tool" ||
+    (message?.role === "assistant" &&
+      Array.isArray(message.content) &&
+      message.content.some((part) => part?.type === "tool-call" || part?.type === "tool-result"))
+  )
+}
+
+function userText(message) {
+  return (message?.content ?? [])
+    .filter((part) => part?.type === "text")
+    .map((part) => part?.text ?? "")
+    .join("\n")
+}
+
+/**
+ * OpenCode's harness can deliver application notices in the user role. They are
+ * not tasks, and seeding before them makes the model echo the seed back as its
+ * own reply.
+ */
+function isContextUser(message) {
+  if (message?.role !== "user") return false
+  const text = userText(message).trim()
+  return (
+    /^<system-update>/i.test(text) ||
+    /^System message from the application/i.test(text) ||
+    /The Code Mode tool catalog has changed/i.test(text) ||
+    /<background-result\b/i.test(text) ||
+    /<mcp_instructions>/i.test(text)
+  )
+}
+
+/**
+ * A real new user task is a user message that follows a completed assistant
+ * turn. Context updates (tool catalogs, background results, synthetic system
+ * updates) can also arrive in the user role; treating those as tasks makes the
+ * model echo the seed. Those are handled as tool-step anchors instead.
+ */
+function isNewUserTask(messages) {
+  const last = messages[messages.length - 1]
+  if (last?.role !== "user") return false
+  if (isContextUser(last)) return false
+  const previous = messages[messages.length - 2]
+  if (!previous) return true
+  if (previous.role === "user" || previous.role === "tool") return false
+  if (hasToolActivity(previous)) return false
+  return true
+}
+
 function isSeed(message) {
   return typeof message?.id === "string" && message.id.startsWith(SEED_ID_PREFIX)
 }
@@ -111,8 +161,8 @@ function findLastUser(messages) {
  * Shape one outgoing `context` request.
  *
  * - New user task: insert a synthetic assistant seed immediately before the task.
- * - Tool step: append anchor + seed to the latest tool-call assistant's reasoning,
- *   and optionally fill its empty visible content.
+ * - Tool step or user-role context update: append the short anchor to the latest
+ *   tool-call assistant's reasoning, and optionally fill its empty visible content.
  *
  * Returns "task", "tool", or "none" for logging/testing.
  */
@@ -126,7 +176,7 @@ export function injectContext(event, seed, options = {}) {
   const block = orientationBlock(seed, mode)
   const last = messages[messages.length - 1]
 
-  if (last?.role === "user") {
+  if (last?.role === "user" && isNewUserTask(messages)) {
     const channels = String(options.seedChannels ?? "reasoning").toLowerCase()
     const content =
       channels === "both"
@@ -143,7 +193,8 @@ export function injectContext(event, seed, options = {}) {
     return "task"
   }
 
-  if (!isToolStepMessage(last)) return "none"
+  // Tool steps and user-role context updates both get the short anchor.
+  if (!isToolStepMessage(last) && last?.role !== "user") return "none"
 
   const index = findLastToolCallAssistant(messages)
   if (index < 0) return "none"

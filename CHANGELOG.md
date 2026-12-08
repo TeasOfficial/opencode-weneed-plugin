@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Do not insert the task seed before application notices delivered in the user role (tool catalog updates, background results, system updates); anchor the previous tool step instead.
+- Reduces the chance of the model echoing the seed as its visible reply.
+
 ## 0.1.1
 
 - Fix release checksum packaging: `SHA256SUMS` now covers the release tarball.

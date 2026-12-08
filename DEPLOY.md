@@ -1,6 +1,6 @@
 # OpenCode We Need 插件 · 服务器部署文档
 
-版本：`0.1.1`  
+版本：`0.1.2`  
 仓库：https://github.com/TeasOfficial/opencode-weneed-plugin  
 目标：OpenCode V2（已在 `v2.4.6` 验证）  
 插件类型：OpenCode **server part**（无 TUI/GUI 部分）  
