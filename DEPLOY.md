@@ -1,6 +1,6 @@
 # OpenCode We Need 插件 · 服务器部署文档
 
-版本：`0.1.2`  
+版本：`0.1.3`
 仓库：https://github.com/TeasOfficial/opencode-weneed-plugin  
 目标：OpenCode V2（已在 `v2.4.6` 验证）  
 插件类型：OpenCode **server part**（无 TUI/GUI 部分）  
@@ -260,7 +260,7 @@ tail -f /tmp/weneed.log
 | `targetRules` | `[["deepseek","flash"]]` | 每组词必须全部出现在模型 id 中；可加多组 |
 | `seedOrientation` | `"example"` | `example` 用 `【…】` 包成风格示例；`off` 注入 raw seed |
 | `seedChannels` | `"reasoning"` | 只写思考通道；`both` 同时写 content + reasoning，容易被复读 |
-| `systemRegister` | `true` | 追加系统级行为规则 |
+| `systemRegister` | `true` | 追加系统级行为规则；规则只作用于内部思考，不作用于可见状态消息 |
 | `toolStepReasoning` | `"anchor"` | `off` / `anchor` / `anchor-seed`；`anchor-seed` 更容易复读 |
 | `contentFill` | `false` | `true` 或 `"task"` 才填充空 content；仅在中转会清空 content 时需要 |
 | `debugLog` | 未设置 | 文件路径；每次注入追加一行审计记录 |

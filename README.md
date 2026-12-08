@@ -13,7 +13,7 @@ OpenCode V2 port of the **DSH We Need Plugin**. It injects a short "We Need" rea
 - Injects an assistant seed before a new user task (reasoning channel by default).
 - Appends a short continuation anchor to the latest tool-call assistant's reasoning.
 - Adds a We Need style requirement to compaction summary requests.
-- Adds a system-level behavior rule.
+- Adds a system-level behavior rule scoped to internal reasoning; visible status messages stay in normal prose.
 - Matches models by id: both `deepseek` and `flash` must appear.
 - Changes only the outgoing request; tools, sampling settings, and session history are untouched.
 
@@ -116,7 +116,7 @@ Expected lines include `context ... task`, `context ... tool`, and `compaction .
 | `targetRules` | `[["deepseek","flash"]]` | Every word in a group must appear in the model id |
 | `seedOrientation` | `"example"` | `example` frames seed as a style example; `off` injects raw seed |
 | `seedChannels` | `"reasoning"` | `reasoning` only; `both` also writes visible content (easier to echo) |
-| `systemRegister` | `true` | Append the behavior rule to system instructions |
+| `systemRegister` | `true` | Append the behavior rule to system instructions; the rule applies only to internal reasoning |
 | `toolStepReasoning` | `"anchor"` | `off` / `anchor` / `anchor-seed` |
 | `contentFill` | `false` | `true` or `"task"` fills empty visible assistant content |
 | `debugLog` | unset | File path for a one-line injection audit per request |
