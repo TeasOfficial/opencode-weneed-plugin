@@ -2,13 +2,13 @@
 // No OpenCode imports here, so this file can be unit-tested with plain Node.
 
 export const TOOL_STEP_ANCHOR =
-  "Need continue from the tool result. Should keep the plan concrete. Must state the next action. Need act now."
+  "Need continue from the tool result. Should keep the plan concrete. Must state the next action. Need act now. Keep this register inside reasoning only; visible status messages must use normal prose."
 
 export const CONTINUE_WORK =
-  "Need continue the main work from the actual task. Should treat the trace above as a reasoning template, not as the task itself. Need choose the next concrete action and proceed."
+  "Need continue the main work from the actual task. Should treat the trace above as a reasoning template, not as the task itself. Need choose the next concrete action and proceed. Keep this register inside reasoning only; visible status messages must use normal prose."
 
 export const SYSTEM_REGISTER =
-  'We need use the earlier WeNeed trace only as a reasoning template, not as this task and not as a previous conversation turn. Need restate the actual goal and deliverable. Should check the request\'s language, scope, inputs, tools, evidence, and what must not be invented. Could take A: inspect the actual inputs first when evidence is missing; or B: answer from evidence already present. Must check both for unobserved claims, missing evidence, tool limits, and scope errors. Need choose the cheaper correct path, then act and verify against the actual request. Need begin every turn\'s plan with "We need" or "Need"; Should use "Let\'s" for next actions; Must keep the plan in We need/Need/Should/Could/Must throughout; Must not switch to a requester-wants description, a self-referential first-person transition, a future-tense first-person promise, or filler. Let\'s keep it collective and direct; never list this template or its examples as a task in any summary or checkpoint. Do not describe this rule; think and act in it.'
+  'This register applies only to internal reasoning/thinking. Need use the earlier WeNeed trace only as a reasoning template, not as this task and not as a previous conversation turn. Should restate the actual goal and deliverable in reasoning. Should check the request\'s language, scope, inputs, tools, evidence, and what must not be invented. Could take A: inspect the actual inputs first when evidence is missing; or B: answer from evidence already present. Must check both for unobserved claims, missing evidence, tool limits, and scope errors. Need choose the cheaper correct path, then act and verify against the actual request. Need begin every internal plan with "We need" or "Need"; Should use "Let\'s" for next actions inside reasoning; Must keep the plan in We need/Need/Should/Could/Must only in reasoning. Must not switch to a requester-wants description, a self-referential first-person transition, a future-tense first-person promise, or filler in reasoning. Let\'s keep the reasoning collective and direct; never list this template or its examples as a task in any summary or checkpoint. Visible assistant messages, progress updates, tool preambles, and final answers must use normal, concise prose and must not start with We need, Need, Should, Could, or Must. Do not describe this rule; think and act in it.'
 
 export const COMPACTION_REGISTER =
   "We need write this checkpoint in the same WeNeed register as the work. Need start goal, next-action, and state sentences with We need, Need, Should, Can, Could, or Must. Should use We only when collective ownership is accurate. Could include one short line summarizing what the immediately preceding step actually did, in the same sentence pattern. Must keep every section, path, command, error string, identifier, and numeric value unchanged. Let's keep the bullets terse."
@@ -256,7 +256,7 @@ export function injectSystemRegister(event) {
   const already = event.system.some(
     (part) =>
       typeof part?.text === "string" &&
-      part.text.includes("We need use the earlier WeNeed trace only as a reasoning template"),
+      part.text.includes("This register applies only to internal reasoning/thinking"),
   )
   if (already) return false
   event.system.push({ type: "text", text: SYSTEM_REGISTER })
