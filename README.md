@@ -1,5 +1,7 @@
 # OpenCode We Need Plugin
 
+**English** | [简体中文](README.zh-CN.md)
+
 OpenCode V2 port of the **DSH We Need Plugin**. It injects a short "We Need" reasoning seed before DeepSeek Flash tasks and keeps tool-step plans close to the generation point.
 
 > **This is not the original DSH plugin.** The original project is a DeepSeek Harness (DSH) host plugin and cannot be loaded by OpenCode. This repository rewrites the core mechanism with OpenCode V2's `session.hook("context")` / `session.hook("compaction")`.
